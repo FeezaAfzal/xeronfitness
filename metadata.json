@@ -1,0 +1,6 @@
+{
+  "name": "XERON",
+  "description": "AI-powered fitness progression platform with gamification, daily quests, personalized routines, AI coach, nutrition, achievements, and wearable integrations.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

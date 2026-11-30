@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private athlete profile, biometrics, fitness goals, and preferences for Xeron Fitness.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address",
+          "maxLength": 254
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Athlete callsign or display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "number",
+          "description": "User age in years"
+        },
+        "heightCm": {
+          "type": "number",
+          "description": "User height in centimeters"
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "User weight in kilograms"
+        },
+        "fitnessLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced", "Elite", "Athlete"],
+          "description": "Current fitness experience tier"
+        },
+        "fitnessGoals": {
+          "type": "array",
+          "description": "Selected fitness goals"
+        },
+        "location": {
+          "type": "string",
+          "description": "User location or timezone region",
+          "maxLength": 120
+        },
+        "availableEquipment": {
+          "type": "array",
+          "description": "Available training equipment"
+        },
+        "workoutDurationMins": {
+          "type": "number",
+          "description": "Preferred workout duration in minutes"
+        },
+        "preferredWorkoutTime": {
+          "type": "string",
+          "description": "Preferred workout time of day",
+          "maxLength": 20
+        },
+        "wakeTime": {
+          "type": "string",
+          "description": "Daily wake-up time",
+          "maxLength": 20
+        },
+        "sleepTime": {
+          "type": "string",
+          "description": "Daily sleep time",
+          "maxLength": 20
+        },
+        "waterGoalMl": {
+          "type": "number",
+          "description": "Daily hydration target in milliliters"
+        },
+        "activityInfo": {
+          "type": "string",
+          "description": "Daily activity level description",
+          "maxLength": 300
+        },
+        "culturalFoodPref": {
+          "type": "string",
+          "description": "Dietary or cultural nutrition preference",
+          "maxLength": 100
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional avatar image URL",
+          "maxLength": 500
+        },
+        "isGuest": {
+          "type": "boolean",
+          "description": "Whether account is an anonymous guest session"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["id", "email", "playerName", "age", "heightCm", "weightKg", "fitnessLevel", "fitnessGoals", "location", "availableEquipment", "workoutDurationMins", "preferredWorkoutTime", "wakeTime", "sleepTime", "waterGoalMl", "activityInfo", "createdAt", "updatedAt"]
+    },
+    "UserStats": {
+      "title": "UserStats",
+      "description": "Gamified XP, level, rank, streak, and workout totals for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "level": { "type": "number" },
+        "rank": { "type": "string", "maxLength": 32 },
+        "xp": { "type": "number" },
+        "xpForNextLevel": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "totalWorkoutsCompleted": { "type": "number" },
+        "totalQuestsCompleted": { "type": "number" },
+        "totalWaterGoalDays": { "type": "number" },
+        "totalXpEarned": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "level", "rank", "xp", "xpForNextLevel", "streakDays", "lastActiveDate", "totalWorkoutsCompleted", "totalQuestsCompleted", "totalWaterGoalDays", "totalXpEarned", "updatedAt"]
+    },
+    "DailyQuest": {
+      "title": "DailyQuest",
+      "description": "Daily quest targets and completion state for a specific date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20 },
+        "items": { "type": "array" },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "expired": { "type": "boolean" },
+        "totalXpAvailable": { "type": "number" },
+        "xpClaimed": { "type": "number" },
+        "allCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "items", "expiresAt", "expired", "totalXpAvailable", "xpClaimed", "allCompleted", "updatedAt"]
+    },
+    "RoutineItem": {
+      "title": "RoutineItem",
+      "description": "Custom daily workout or lifestyle routine item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "time": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 64 },
+        "iconName": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "enabled": { "type": "boolean" },
+        "reminderEnabled": { "type": "boolean" },
+        "reminderTime": { "type": "string", "maxLength": 32 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "time", "title", "category", "iconName", "enabled", "reminderEnabled", "reminderTime", "order", "updatedAt"]
+    },
+    "RoutineCompletion": {
+      "title": "RoutineCompletion",
+      "description": "Completed routine item IDs for a calendar date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20 },
+        "completedItemIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "completedItemIds", "updatedAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration intake total and individual drink entries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20 },
+        "amountMl": { "type": "number" },
+        "targetMl": { "type": "number" },
+        "logs": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "amountMl", "targetMl", "logs", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Completed workout exercise session history entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exerciseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exerciseName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 64 },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "setsCompleted": { "type": "number" },
+        "targetSets": { "type": "number" },
+        "repsOrSecondsCompleted": { "type": "number" },
+        "totalRepsCompleted": { "type": "number" },
+        "totalDurationSeconds": { "type": "number" },
+        "durationMins": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "exerciseId", "exerciseName", "category", "completedAt", "setsCompleted", "xpEarned", "createdAt"]
+    },
+    "AchievementUnlock": {
+      "title": "AchievementUnlock",
+      "description": "Unlocked achievement timestamp record for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unlockedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "unlockedAt", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification alert for progression events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["xp", "level", "rank", "quest", "streak", "achievement", "workout", "routine", "water"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt", "serverCreatedAt"]
+    },
+    "WearableConnection": {
+      "title": "WearableConnection",
+      "description": "Wearable device connection and daily biometric metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "maxLength": 40 },
+        "providerName": { "type": "string", "maxLength": 120 },
+        "connected": { "type": "boolean" },
+        "lastSyncedAt": { "type": "string", "maxLength": 64 },
+        "stepsToday": { "type": "number" },
+        "caloriesBurnedToday": { "type": "number" },
+        "activeMinutesToday": { "type": "number" },
+        "distanceKmToday": { "type": "number" },
+        "latestHeartRateBpm": { "type": "number" },
+        "deviceModel": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "provider", "providerName", "connected", "stepsToday", "caloriesBurnedToday", "activeMinutesToday", "distanceKmToday", "updatedAt"]
+    },
+    "XPLogItem": {
+      "title": "XPLogItem",
+      "description": "Chronological XP ledger entry for analytics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "sourceTitle": { "type": "string", "maxLength": 200 },
+        "dateStr": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "amount", "sourceTitle", "dateStr", "createdAt", "serverCreatedAt"]
+    },
+    "FeedbackItem": {
+      "title": "FeedbackItem",
+      "description": "User-submitted support feedback or inquiry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "maxLength": 80 },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "rating": { "type": "number" },
+        "category": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "playerName", "userEmail", "rating", "category", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and fitness preferences owned by userId."
+    },
+    "/users/{userId}/stats/{statId}": {
+      "schema": { "$ref": "#/entities/UserStats" },
+      "description": "User gamification stats and progression metrics."
+    },
+    "/users/{userId}/dailyQuests/{dateStr}": {
+      "schema": { "$ref": "#/entities/DailyQuest" },
+      "description": "Daily quest record indexed by YYYY-MM-DD."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/RoutineItem" },
+      "description": "Custom workout and daily timetable routine items."
+    },
+    "/users/{userId}/routineCompletions/{dateStr}": {
+      "schema": { "$ref": "#/entities/RoutineCompletion" },
+      "description": "Daily completed routine item IDs indexed by YYYY-MM-DD."
+    },
+    "/users/{userId}/waterLogs/{dateStr}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Daily hydration logs indexed by YYYY-MM-DD."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Logged workout session history."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementUnlock" },
+      "description": "Unlocked achievement records for the user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "In-app progression and reminder notifications."
+    },
+    "/users/{userId}/wearables/{wearableId}": {
+      "schema": { "$ref": "#/entities/WearableConnection" },
+      "description": "Wearable device sync state and daily biometrics."
+    },
+    "/users/{userId}/xpLogs/{logId}": {
+      "schema": { "$ref": "#/entities/XPLogItem" },
+      "description": "XP history entries for progress charts."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackItem" },
+      "description": "Support inquiries and user feedback."
+    }
+  }
+}
